@@ -17,6 +17,7 @@ import userRoutes from './routes/users';
 import vendorRoutes from './routes/vendors';
 import orderRoutes from './routes/orders';
 import paymentRoutes from './routes/payments';
+import paymentRoutes from './routes/payments';
 
 dotenv.config();
 
@@ -49,6 +50,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/vendors', vendorRoutes);
 app.use('/api/v1/orders', orderRoutes);
+app.use('/api/v1/payments', paymentRoutes);
 app.use('/api/v1/payments', paymentRoutes);
 
 // Health check
