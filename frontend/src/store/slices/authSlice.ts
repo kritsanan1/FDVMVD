@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { User } from '../../types';
+import { User } from '@/types'; // Updated import path
 
 interface AuthState {
   user: User | null;
@@ -19,32 +19,32 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    loginStart: (state) => {
+    loginStart: (state: AuthState) => {
       state.isLoading = true;
       state.error = null;
     },
-    loginSuccess: (state, action: PayloadAction<User>) => {
+    loginSuccess: (state: AuthState, action: PayloadAction<User>) => {
       state.user = action.payload;
       state.isAuthenticated = true;
       state.isLoading = false;
       state.error = null;
     },
-    loginFailure: (state, action: PayloadAction<string>) => {
+    loginFailure: (state: AuthState, action: PayloadAction<string>) => {
       state.user = null;
       state.isAuthenticated = false;
       state.isLoading = false;
       state.error = action.payload;
     },
-    logout: (state) => {
+    logout: (state: AuthState) => {
       state.user = null;
       state.isAuthenticated = false;
       state.isLoading = false;
       state.error = null;
     },
-    clearError: (state) => {
+    clearError: (state: AuthState) => {
       state.error = null;
     },
-    updateUser: (state, action: PayloadAction<Partial<User>>) => {
+    updateUser: (state: AuthState, action: PayloadAction<Partial<User>>) => {
       if (state.user) {
         state.user = { ...state.user, ...action.payload };
       }

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { ShoppingCart, User, LogOut, Menu } from 'lucide-react';
-import { RootState } from '../../store';
+import { RootState, CartItem } from '@/types'; // Updated import paths
 import { logout } from '../../store/slices/authSlice';
 
 export const Header: React.FC = () => {
@@ -16,7 +16,7 @@ export const Header: React.FC = () => {
     navigate('/');
   };
 
-  const cartItemsCount = items.reduce((total, item) => total + item.quantity, 0);
+  const cartItemsCount = items.reduce((total: number, item: CartItem) => total + item.quantity, 0);
 
   return (
     <header className="bg-white shadow-sm border-b">

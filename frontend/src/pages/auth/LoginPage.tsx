@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -6,6 +8,7 @@ import * as yup from 'yup';
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import toast from 'react-hot-toast';
+import { UserRole } from '@/types'; // Updated import path
 
 const loginSchema = yup.object({
   email: yup.string().email('Invalid email').required('Email is required'),
@@ -35,7 +38,21 @@ const LoginPage: React.FC = () => {
       toast.success('Login successful!');
       
       // Redirect based on user role
-      const dashboardPath = `/dashboard/${result.user.role}`;
+      let dashboardPath = '/';
+      switch (result.user.role) {
+        case UserRole.CUSTOMER:
+          dashboardPath = '/dashboard/customer';
+          break;
+        case UserRole.VENDOR:
+          dashboardPath = '/dashboard/vendor';
+          break;
+        case UserRole.ADMIN:
+        case UserRole.SUPER_ADMIN:
+          dashboardPath = '/dashboard/admin';
+          break;
+        default:
+          dashboardPath = '/'; // Fallback for unknown roles
+      }
       navigate(dashboardPath);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Login failed');

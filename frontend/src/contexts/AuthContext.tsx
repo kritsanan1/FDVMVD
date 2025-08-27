@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
 import { authService } from '../services/authService';
-import { User } from '../types';
+import { User } from '@/types'; // Updated import path, removed unused UserRole
 
 interface AuthState {
   user: User | null;
@@ -117,7 +117,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       localStorage.setItem('refreshToken', result.tokens.refreshToken);
       dispatch({ type: 'AUTH_SUCCESS', payload: result.user });
       return result;
-    } catch (error) {
+    } catch (error: any) { // Explicitly type error as any for now, or define a custom error type
       const errorMessage = error instanceof Error ? error.message : 'Login failed';
       dispatch({ type: 'AUTH_FAILURE', payload: errorMessage });
       throw error;
@@ -132,7 +132,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       localStorage.setItem('refreshToken', result.tokens.refreshToken);
       dispatch({ type: 'AUTH_SUCCESS', payload: result.user });
       return result;
-    } catch (error) {
+    } catch (error: any) { // Explicitly type error as any for now
       const errorMessage = error instanceof Error ? error.message : 'Registration failed';
       dispatch({ type: 'AUTH_FAILURE', payload: errorMessage });
       throw error;

@@ -1,6 +1,8 @@
+"use client";
+
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Search, MapPin, Clock, Star, ChefHat, Truck, Shield } from 'lucide-react';
+import { Search, MapPin, Clock, Star, ChefHat, Shield } from 'lucide-react'; // Removed unused 'Truck'
 import { Header } from '../components/common/Header';
 
 const HomePage: React.FC = () => {
