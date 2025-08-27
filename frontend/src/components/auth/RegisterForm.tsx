@@ -51,7 +51,7 @@ const RegisterForm: React.FC = () => {
       const { confirmPassword, ...registrationData } = data; // Exclude confirmPassword
       const result = await authRegister(registrationData);
       toast.success('Registration successful! Please verify your email.');
-      
+
       // Redirect based on user role
       let dashboardPath = '/';
       switch (result.user.role) {
