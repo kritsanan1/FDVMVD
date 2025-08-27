@@ -16,7 +16,6 @@ The Food Delivery Multi-Vendor System is built with a modern, scalable technolog
 *   **Caching & Real-time**: **Redis 6+** for caching and session management, and **Socket.IO** for real-time communication (e.g., order updates).
 *   **Authentication**: **JWT** (JSON Web Tokens) for secure authentication, with **bcryptjs** for password hashing.
 *   **API Communication**: **Axios** for HTTP requests on the frontend.
-*   **Infrastructure**: **Docker** and **Kubernetes** for containerization and orchestration, ensuring scalability and easy deployment.
 
 ## 2. Library Usage Rules
 
