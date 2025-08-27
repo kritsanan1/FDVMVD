@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { UserService } from '../../services/users/UserService';
-import { ApiResponse } from '../../types';
-import { logger } from '../../utils/logger';
+import { UserService } from '@/services/users/UserService';
+import { ApiResponse } from '@/types';
+import { logger } from '@/utils/logger';
 
 export class UserController {
   private userService: UserService;
@@ -12,8 +12,8 @@ export class UserController {
 
   getProfile = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userId = req.user?.userId;
-      const user = await this.userService.getUserById(userId!);
+      const userId = req.user!.userId; // Non-null assertion
+      const user = await this.userService.getUserById(userId);
       
       const response: ApiResponse = {
         success: true,
@@ -36,8 +36,8 @@ export class UserController {
 
   updateProfile = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userId = req.user?.userId;
-      const updatedUser = await this.userService.updateUser(userId!, req.body);
+      const userId = req.user!.userId; // Non-null assertion
+      const updatedUser = await this.userService.updateUser(userId, req.body);
       
       const response: ApiResponse = {
         success: true,

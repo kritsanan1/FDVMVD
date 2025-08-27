@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { VendorService } from '../../services/vendors/VendorService';
-import { ApiResponse } from '../../types';
-import { logger } from '../../utils/logger';
+import { VendorService } from '@/services/vendors/VendorService';
+import { ApiResponse } from '@/types';
+import { logger } from '@/utils/logger';
 
 export class VendorController {
   private vendorService: VendorService;
@@ -12,8 +12,8 @@ export class VendorController {
 
   createVendor = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userId = req.user?.userId;
-      const vendor = await this.vendorService.createVendor(userId!, req.body);
+      const userId = req.user!.userId; // Non-null assertion
+      const vendor = await this.vendorService.createVendor(userId, req.body);
       
       const response: ApiResponse = {
         success: true,

@@ -3,13 +3,7 @@ import jwt from 'jsonwebtoken';
 import { JWTPayload, UserRole } from '../types';
 import { logger } from '../utils/logger';
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: JWTPayload;
-    }
-  }
-}
+// The declare global block is moved to backend/src/types/express.d.ts
 
 export const authMiddleware = async (
   req: Request,

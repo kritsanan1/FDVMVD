@@ -1,4 +1,4 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, GetDefaultMiddleware } from '@reduxjs/toolkit';
 import authSlice from './slices/authSlice';
 import vendorSlice from './slices/vendorSlice';
 import orderSlice from './slices/orderSlice';
@@ -11,7 +11,7 @@ export const store = configureStore({
     order: orderSlice,
     cart: cartSlice,
   },
-  middleware: (getDefaultMiddleware) =>
+  middleware: (getDefaultMiddleware: GetDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: ['persist/PERSIST'],

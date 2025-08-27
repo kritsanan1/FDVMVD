@@ -25,7 +25,19 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "typeRoots": ["./node_modules/@types", "./src/types"]
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "types": [
+      "node",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "react-redux",
+      "react-query",
+      "react-hot-toast",
+      "yup",
+      "react-hook-form",
+      "axios"
+    ]
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]

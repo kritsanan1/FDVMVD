@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { OrderService } from '../../services/orders/OrderService';
-import { ApiResponse } from '../../types';
-import { logger } from '../../utils/logger';
+import { OrderService } from '@/services/orders/OrderService';
+import { ApiResponse } from '@/types';
+import { logger } from '@/utils/logger';
 
 export class OrderController {
   private orderService: OrderService;
@@ -12,8 +12,8 @@ export class OrderController {
 
   createOrder = async (req: Request, res: Response): Promise<void> => {
     try {
-      const customerId = req.user?.userId;
-      const order = await this.orderService.createOrder(customerId!, req.body);
+      const customerId = req.user!.userId; // Non-null assertion
+      const order = await this.orderService.createOrder(customerId, req.body);
       
       const response: ApiResponse = {
         success: true,
@@ -36,11 +36,11 @@ export class OrderController {
 
   getOrders = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userId = req.user?.userId;
-      const userRole = req.user?.role;
+      const userId = req.user!.userId; // Non-null assertion
+      const userRole = req.user!.role; // Non-null assertion
       const { page = 1, limit = 10, status } = req.query;
       
-      const orders = await this.orderService.getOrdersByUser(userId!, userRole!, {
+      const orders = await this.orderService.getOrdersByUser(userId, userRole, {
         page: Number(page),
         limit: Number(limit),
         status: status as string
@@ -70,9 +70,9 @@ export class OrderController {
     try {
       const { orderId } = req.params;
       const { status } = req.body;
-      const userId = req.user?.userId;
+      const userId = req.user!.userId; // Non-null assertion
       
-      const order = await this.orderService.updateOrderStatus(orderId, status, userId!);
+      const order = await this.orderService.updateOrderStatus(orderId, status, userId);
       
       const response: ApiResponse = {
         success: true,
