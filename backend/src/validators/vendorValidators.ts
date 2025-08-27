@@ -38,6 +38,42 @@ export const createVendorSchema = Joi.object({
   delivery_fee: Joi.number().min(0).default(2.99)
 });
 
+export const createMenuItemSchema = Joi.object({
+  name: Joi.string().min(1).max(255).required(),
+  description: Joi.string().max(1000).optional(),
+  price: Joi.number().min(0).precision(2).required(),
+  category: Joi.string().max(100).optional(),
+  is_available: Joi.boolean().default(true),
+  preparation_time: Joi.number().min(1).max(180).optional(), // 1 to 180 minutes
+  nutritional_info: Joi.object({
+    calories: Joi.number().min(0).optional(),
+    protein: Joi.number().min(0).optional(),
+    carbs: Joi.number().min(0).optional(),
+    fat: Joi.number().min(0).optional(),
+    allergens: Joi.array().items(Joi.string()).optional()
+  }).optional()
+});
+
+export const updateMenuItemSchema = Joi.object({
+  name: Joi.string().min(1).max(255).optional(),
+  description: Joi.string().max(1000).optional().allow(''),
+  price: Joi.number().min(0).precision(2).optional(),
+  category: Joi.string().max(100).optional().allow(''),
+  is_available: Joi.boolean().optional(),
+  preparation_time: Joi.number().min(1).max(180).optional(),
+  nutritional_info: Joi.object({
+    calories: Joi.number().min(0).optional(),
+    protein: Joi.number().min(0).optional(),
+    carbs: Joi.number().min(0).optional(),
+    fat: Joi.number().min(0).optional(),
+    allergens: Joi.array().items(Joi.string()).optional()
+  }).optional()
+});
+
+export const updateMenuItemAvailabilitySchema = Joi.object({
+  isAvailable: Joi.boolean().required()
+});
+
 export const updateVendorSchema = Joi.object({
   business_name: Joi.string().min(2).max(255).optional(),
   business_type: Joi.string().valid(

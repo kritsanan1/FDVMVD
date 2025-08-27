@@ -2,18 +2,12 @@ export interface User {
   id: string;
   email: string;
   password_hash: string;
-  role: UserRole;
-  first_name?: string;
-  last_name?: string;
+  first_name: string;
+  last_name: string;
   phone?: string;
-  address?: any;
-  status: UserStatus;
-  email_verified: boolean;
-  email_verification_token?: string;
-  password_reset_token?: string;
-  password_reset_expires?: Date;
-  last_login?: Date;
-  preferences?: any;
+  role: UserRole;
+  is_verified: boolean;
+  is_active: boolean;
   profile_image_url?: string;
   created_at: Date;
   updated_at: Date;
@@ -88,23 +82,21 @@ export interface MenuItem {
   id: string;
   vendor_id: string;
   name: string;
-  description: string;
+  description?: string;
   price: number;
-  category: string;
+  category?: string;
   is_available: boolean;
-  preparation_time: number;
-  nutritional_info?: NutritionalInfo;
+  preparation_time?: number; // in minutes
+  nutritional_info?: {
+    calories?: number;
+    protein?: number;
+    carbs?: number;
+    fat?: number;
+    allergens?: string[];
+  };
   image_url?: string;
   created_at: Date;
-}
-
-export interface NutritionalInfo {
-  calories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
-  fiber?: number;
-  sugar?: number;
+  updated_at: Date;
 }
 
 export interface Order {

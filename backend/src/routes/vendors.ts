@@ -3,7 +3,13 @@ import { VendorController } from '../controllers/vendors/VendorController';
 import { MenuController } from '../controllers/vendors/MenuController';
 import { authMiddleware, requireRole } from '../middleware/auth';
 import { validateRequest } from '../middleware/validateRequest';
-import { createVendorSchema, updateVendorSchema, createMenuItemSchema } from '../validators/vendorValidators';
+import { 
+  createVendorSchema, 
+  updateVendorSchema, 
+  createMenuItemSchema,
+  updateMenuItemSchema,
+  updateMenuItemAvailabilitySchema
+} from '../validators/vendorValidators';
 import { UserRole } from '../types';
 
 const router = Router();
@@ -25,8 +31,10 @@ router.put('/:vendorId', requireRole([UserRole.VENDOR]), validateRequest(updateV
 router.get('/:vendorId/analytics', requireRole([UserRole.VENDOR]), vendorController.getVendorAnalytics);
 
 // Menu management
+router.get('/:vendorId/menu/categories', menuController.getMenuCategories);
 router.post('/:vendorId/menu', requireRole([UserRole.VENDOR]), validateRequest(createMenuItemSchema), menuController.createMenuItem);
-router.put('/:vendorId/menu/:itemId', requireRole([UserRole.VENDOR]), menuController.updateMenuItem);
+router.put('/:vendorId/menu/:itemId', requireRole([UserRole.VENDOR]), validateRequest(updateMenuItemSchema), menuController.updateMenuItem);
+router.patch('/:vendorId/menu/:itemId/availability', requireRole([UserRole.VENDOR]), validateRequest(updateMenuItemAvailabilitySchema), menuController.updateMenuItemAvailability);
 router.delete('/:vendorId/menu/:itemId', requireRole([UserRole.VENDOR]), menuController.deleteMenuItem);
 
 // Admin routes
