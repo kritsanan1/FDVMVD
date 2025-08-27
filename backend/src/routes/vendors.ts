@@ -3,7 +3,7 @@ import { VendorController } from '../controllers/vendors/VendorController';
 import { MenuController } from '../controllers/vendors/MenuController';
 import { authMiddleware, requireRole } from '../middleware/auth';
 import { validateRequest } from '../middleware/validateRequest';
-import { createVendorSchema, createMenuItemSchema } from '../validators/vendorValidators';
+import { createVendorSchema, updateVendorSchema, createMenuItemSchema } from '../validators/vendorValidators';
 import { UserRole } from '../types';
 
 const router = Router();
@@ -20,7 +20,9 @@ router.use(authMiddleware);
 
 // Vendor management
 router.post('/', requireRole([UserRole.VENDOR]), validateRequest(createVendorSchema), vendorController.createVendor);
-router.put('/:vendorId', requireRole([UserRole.VENDOR]), vendorController.updateVendor);
+router.get('/my-vendor', requireRole([UserRole.VENDOR]), vendorController.getMyVendor);
+router.put('/:vendorId', requireRole([UserRole.VENDOR]), validateRequest(updateVendorSchema), vendorController.updateVendor);
+router.get('/:vendorId/analytics', requireRole([UserRole.VENDOR]), vendorController.getVendorAnalytics);
 
 // Menu management
 router.post('/:vendorId/menu', requireRole([UserRole.VENDOR]), validateRequest(createMenuItemSchema), menuController.createMenuItem);

@@ -3,7 +3,18 @@ export interface User {
   email: string;
   password_hash: string;
   role: UserRole;
+  first_name?: string;
+  last_name?: string;
+  phone?: string;
+  address?: any;
   status: UserStatus;
+  email_verified: boolean;
+  email_verification_token?: string;
+  password_reset_token?: string;
+  password_reset_expires?: Date;
+  last_login?: Date;
+  preferences?: any;
+  profile_image_url?: string;
   created_at: Date;
   updated_at: Date;
 }
@@ -28,12 +39,32 @@ export interface Vendor {
   user_id: string;
   business_name: string;
   business_type: string;
-  address: Address;
+  description?: string;
+  address: any;
   phone: string;
+  email: string;
+  website?: string;
   commission_rate: number;
   is_verified: boolean;
-  operating_hours: OperatingHours[];
+  is_active: boolean;
+  operating_hours?: any;
+  delivery_radius: number;
+  minimum_order_amount: number;
+  delivery_fee: number;
+  average_rating: number;
+  total_reviews: number;
+  total_orders: number;
+  image_url?: string;
+  banner_url?: string;
   created_at: Date;
+  updated_at: Date;
+}
+
+export enum VendorStatus {
+  PENDING = 'pending',
+  ACTIVE = 'active',
+  SUSPENDED = 'suspended',
+  REJECTED = 'rejected'
 }
 
 export interface Address {
