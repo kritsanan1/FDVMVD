@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import RegisterForm from '@/components/auth/RegisterForm'; // Updated import to use path alias
 
 const RegisterPage: React.FC = () => {
   return (
@@ -20,8 +21,7 @@ const RegisterPage: React.FC = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <p className="text-center text-gray-500">Registration form will go here.</p>
-          {/* Placeholder for registration form */}
+          <RegisterForm /> {/* Render the RegisterForm component here */}
         </div>
       </div>
     </div>
