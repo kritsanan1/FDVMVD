@@ -1,0 +1,23 @@
+import { configureStore } from '@reduxjs/toolkit';
+import authSlice from './slices/authSlice';
+import vendorSlice from './slices/vendorSlice';
+import orderSlice from './slices/orderSlice';
+import cartSlice from './slices/cartSlice';
+
+export const store = configureStore({
+  reducer: {
+    auth: authSlice,
+    vendor: vendorSlice,
+    order: orderSlice,
+    cart: cartSlice,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST'],
+      },
+    }),
+});
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
